@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>瞑想</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- メイン画面 -->
+  <div id="screen-home" class="screen active">
+    <h1 class="app-title">瞑想</h1>
+
+    <div class="duration-selector">
+      <button class="duration-btn" data-minutes="2">2分</button>
+      <button class="duration-btn active" data-minutes="3">3分</button>
+      <button class="duration-btn" data-minutes="4">4分</button>
+    </div>
+
+    <button id="btn-start" class="start-btn" aria-label="瞑想を開始">
+      <svg viewBox="0 0 80 80" width="80" height="80">
+        <circle cx="40" cy="40" r="38" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="32,24 32,56 60,40" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 瞑想中画面 -->
+  <div id="screen-meditation" class="screen">
+    <div class="breathing-circle"></div>
+    <div id="timer-display" class="timer-display">3:00</div>
+    <button id="btn-stop" class="stop-btn">やめる</button>
+  </div>
+
+  <!-- カレンダー画面 -->
+  <div id="screen-calendar" class="screen">
+    <div class="calendar-header">
+      <button id="btn-prev-month" class="month-nav" aria-label="前の月">◀</button>
+      <h2 id="calendar-title" class="calendar-title"></h2>
+      <button id="btn-next-month" class="month-nav" aria-label="次の月">▶</button>
+    </div>
+    <div class="calendar-weekdays">
+      <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+    </div>
+    <div id="calendar-grid" class="calendar-grid"></div>
+    <div id="month-stats" class="month-stats"></div>
+  </div>
+
+  <!-- 下部タブバー（瞑想中は非表示） -->
+  <nav id="tab-bar" class="tab-bar">
+    <button class="tab active" data-screen="screen-home">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <polygon points="10,7 10,17 18,12" fill="currentColor"/>
+      </svg>
+      <span>瞑想</span>
+    </button>
+    <button class="tab" data-screen="screen-calendar">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+      </svg>
+      <span>カレンダー</span>
+    </button>
+  </nav>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
